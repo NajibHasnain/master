@@ -1,0 +1,227 @@
+#yt-ai-search-container {
+  --yt-ai-bg: #212121;
+  --yt-ai-panel-bg: #121212;
+  --yt-ai-border: #303030;
+  --yt-ai-text: #fff;
+  --yt-ai-text-muted: #aaa;
+  --yt-ai-accent: #3ea6ff;
+  --yt-ai-hover: #383838;
+
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin-right: 15px;
+  font-family: Roboto, Arial, sans-serif;
+}
+
+html:not([dark]) #yt-ai-search-container {
+  --yt-ai-bg: #ffffff;
+  --yt-ai-panel-bg: #f9f9f9;
+  --yt-ai-border: #d3d3d3;
+  --yt-ai-text: #0f0f0f;
+  --yt-ai-text-muted: #606060;
+  --yt-ai-hover: #f2f2f2;
+}
+
+#yt-ai-input {
+  background-color: var(--yt-ai-panel-bg);
+  color: var(--yt-ai-text);
+  border: 1px solid var(--yt-ai-border);
+  border-radius: 40px 0 0 40px;
+  padding: 8px 16px;
+  font-size: 14px;
+  width: 240px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+#yt-ai-input:focus-visible {
+  border-color: var(--yt-ai-accent);
+}
+
+#yt-ai-btn {
+  background-color: var(--yt-ai-hover);
+  color: var(--yt-ai-text-muted);
+  border: 1px solid var(--yt-ai-border);
+  border-left: none;
+  border-radius: 0 40px 40px 0;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#yt-ai-btn:hover,
+#yt-ai-btn:focus-visible {
+  background-color: var(--yt-ai-accent);
+  color: #fff;
+}
+
+#yt-ai-btn:focus-visible,
+#yt-ai-input:focus-visible {
+  outline: 2px solid var(--yt-ai-accent);
+  outline-offset: 2px;
+}
+
+#yt-ai-results {
+  position: absolute;
+  top: 45px;
+  left: 0;
+  width: 460px;
+  max-height: 420px;
+  overflow-y: auto;
+  background-color: var(--yt-ai-bg);
+  border: 1px solid var(--yt-ai-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  z-index: 2500;
+  padding: 6px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.video-item {
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 6px;
+  color: var(--yt-ai-text);
+}
+
+.video-item:hover,
+.video-item.active {
+  background-color: var(--yt-ai-hover);
+}
+
+.video-thumb-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.video-item img {
+  width: 120px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+  background-color: var(--yt-ai-hover);
+}
+
+.video-duration {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  font-size: 10px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  line-height: 1.4;
+}
+
+.video-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.video-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.video-channel {
+  font-size: 11px;
+  color: var(--yt-ai-text-muted);
+}
+
+.loading,
+.error,
+.no-results {
+  padding: 18px 12px;
+  color: var(--yt-ai-text-muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+.loading::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  border: 2px solid var(--yt-ai-border);
+  border-top-color: var(--yt-ai-accent);
+  animation: yt-ai-spin 0.8s linear infinite;
+}
+
+.error {
+  color: #f28b82;
+}
+
+@keyframes yt-ai-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#yt-ai-load-more {
+  padding: 6px;
+  text-align: center;
+}
+
+.load-more-btn {
+  background: none;
+  border: 1px solid var(--yt-ai-border);
+  color: var(--yt-ai-text);
+  border-radius: 18px;
+  padding: 6px 16px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.load-more-btn:hover:not(:disabled) {
+  background-color: var(--yt-ai-hover);
+}
+
+.load-more-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.history-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--yt-ai-text-muted);
+  padding: 8px 8px 4px;
+}
+
+.history-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--yt-ai-text);
+  font-size: 13px;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.history-item:hover,
+.history-item:focus-visible {
+  background-color: var(--yt-ai-hover);
+}

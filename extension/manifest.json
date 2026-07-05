@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube AI Prompt Search",
+  "version": "1.1.0",
+  "description": "Search YouTube with natural-language prompts like \"funny cat videos\" or \"best React tutorials\", right from a bar injected into YouTube.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://your-backend-domain.example.com/*",
+    "http://localhost:3000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://youtube.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
